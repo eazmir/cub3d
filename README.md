@@ -2,7 +2,11 @@
 
 # cub3D
 
-A first-person maze renderer written in C for the 42 curriculum. cub3D reads a .cub scene file and uses raycasting to turn a two-dimensional map into a textured, first-person view.
+**From 2D maps to immersive 3D worlds.**
+
+cub3D is a lightweight raycasting engine built from scratch in C, inspired by Wolfenstein 3D. It transforms two-dimensional maps into textured first-person environments using the Digital Differential Analyzer (DDA) algorithm, mathematical projection, texture mapping, and real-time pixel rendering with MiniLibX.
+
+The project explores the fundamentals of computer graphics, linear algebra, memory management, and low-level graphics programming without relying on a modern game engine.
 
 ## Demo
 
