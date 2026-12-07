@@ -6,7 +6,7 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 # SAN = -g -O0 -fno-omit-frame-pointer -fsanitize=address
 
-NAME = cub3D
+NAME = cub3d
 
 SRC = main.c \
         cleanup.c \

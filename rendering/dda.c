@@ -6,7 +6,7 @@
 /*   By: eazmir <eazmir@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/03 17:33:22 by eazmir            #+#    #+#             */
-/*   Updated: 2026/01/03 17:33:26 by eazmir           ###   ########.fr       */
+/*   Updated: 2026/01/03 20:19:39 by eazmir           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,8 +39,4 @@ void	calculate_texture_x(t_game *game, t_ray *ray)
 			* ray->ray_dir_x;
 	ray->wall_x -= floor(ray->wall_x);
 	ray->tex_x = (int)(ray->wall_x * (double)TEX_WIDTH);
-	if (ray->side == 0 && ray->ray_dir_x > 0)
-		ray->tex_x = TEX_WIDTH - ray->tex_x - 1;
-	if (ray->side == 1 && ray->ray_dir_y < 0)
-		ray->tex_x = TEX_WIDTH - ray->tex_x - 1;
 }
