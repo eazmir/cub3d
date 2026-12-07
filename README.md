@@ -1,3 +1,5 @@
+# *This project has been created as part of the 42 curriculum by eazmir.*
+
 # cub3D
 
 A first-person maze renderer written in C for the 42 curriculum. cub3D reads a .cub scene file and uses raycasting to turn a two-dimensional map into a textured, first-person view.
