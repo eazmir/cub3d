@@ -28,16 +28,9 @@ To explore another scene, pass a different map to the executable.
 
 ## How rendering works
 
-cub3D renders the scene one vertical screen column at a time. Each column gets a ray that finds the visible wall and determines how to draw its texture.
+![How cub3D turns a map into screen pixels](docs/cub3d-rendering.svg)
 
-```mermaid
-flowchart TD
-    A[Choose a screen column] --> B[Cast a ray from the player]
-    B --> C[Find the wall with DDA]
-    C --> D[Calculate the wall height]
-    D --> E[Select texture pixels]
-    E --> F[Write colors into the frame]
-```
+cub3D renders the scene one vertical screen column at a time. Each column gets a ray that finds the visible wall and determines how to draw its texture.
 
 ### 1. Follow a ray through the map
 
@@ -60,15 +53,6 @@ y(t) = 3.25 + 0.5 × t
 ```
 
 The player is inside cell (2, 3). The next vertical boundary is x = 3, and the next horizontal boundary is y = 4.
-
-```mermaid
-flowchart TD
-    P["Player at (2.5, 3.25)"] --> X["Reach x = 3 at t = 0.5"]
-    P --> Y["Reach y = 4 at t = 1.5"]
-    X --> C["Cross the x boundary first"]
-    C --> H["Enter cell (3, 3)"]
-    H --> W["If it contains a wall, stop"]
-```
 
 The crossing times come from solving the ray equations.
 
@@ -99,16 +83,6 @@ delta_dist_y = 1 / abs(ray_dir_y)
 A zero direction component requires handling during initialization because the ray never crosses boundaries along that axis.
 
 perform_dda compares the next crossings and advances along the axis with the smaller value.
-
-```mermaid
-flowchart TD
-    A{side_dist_x < side_dist_y?} -->|Yes| B[Advance x boundary, move map_x, set side = 0]
-    A -->|No| C[Advance y boundary, move map_y, set side = 1]
-    B --> D{Does is_hit return true?}
-    C --> D
-    D -->|No| A
-    D -->|Yes| E[Stop traversal]
-```
 
 After each step, is_hit checks the entered cell. It stops at a wall ('1'), a space, or an invalid map position.
 
@@ -284,16 +258,6 @@ texture_step = 64.0 / 128 = 0.5
 
 Each texture row supplies two screen pixels. If the wall begins at screen row 100:
 
-```mermaid
-flowchart LR
-    T0["Texture row 0"] --> S0["Screen row 100"]
-    T0 --> S1["Screen row 101"]
-    T1["Texture row 1"] --> S2["Screen row 102"]
-    T1 --> S3["Screen row 103"]
-    T2["Texture row 2"] --> S4["Screen row 104"]
-    T2 --> S5["Screen row 105"]
-```
-
 Clipping preserves the position within the full projected wall.
 
 ```text
@@ -318,13 +282,6 @@ pixel_address = image_address
 ```
 
 line_length is the number of bytes between the starts of consecutive rows. The first offset selects the row, and the second selects a pixel within that row.
-
-```mermaid
-flowchart LR
-    A["Start of image memory"] -->|"y × line_length bytes"| B["Start of row y"]
-    B -->|"x × bytes_per_pixel bytes"| C["Pixel at (x, y)"]
-    C --> D["Write its color"]
-```
 
 For a 32-bit image, each pixel occupies four bytes. With a row stride of 3,200 bytes, pixel (10, 5) begins at:
 
